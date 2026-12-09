@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>maumdaero 드로잉 · 누구나 따라 그리는 생동감 그림</title>
+  <meta name="description" content="사람·운동·과일·자연·건물·생활물건 등 100가지 그림을 스케치 → 윤곽선 → 세부 구조 → 색칠 → 완성 5단계 짧은 영상으로 보고 직접 따라 그려요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="logo" aria-label="maumdaero 드로잉 홈">
+      <span class="logo-mark" aria-hidden="true">🎨</span>
+      <span class="logo-text">maumdaero <b>드로잉</b></span>
+    </a>
+    <a class="blog-cta" href="https://gold000.tistory.com" target="_blank" rel="noopener noreferrer" title="포탈 검색: gold000 생활정보와 교육이야기">
+      <span class="blog-cta-badge">추천</span>
+      <span class="blog-cta-text">gold000 생활정보와 교육이야기</span>
+      <small>gold000.tistory.com ↗</small>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">그림 고르기</a>
+      <a href="#/draw/free" data-nav="free">자유 그리기</a>
+      <a href="#/gallery" data-nav="gallery">내 작품첩</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ 홈 ============ -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>마음대로 드로잉</h1>
+          <p>보고, 따라 그리고, 생동감 있게 완성!<br />5단계 짧은 영상을 보면 누구나 멋진 그림을 그릴 수 있어요.</p>
+          <ol class="flow">
+            <li style="--c:#8f9ab0">✏️ 스케치</li>
+            <li style="--c:#5b5bd6">🖊️ 윤곽선</li>
+            <li style="--c:#00a3a3">🔍 세부 구조</li>
+            <li style="--c:#ff8a3d">🎨 색칠</li>
+            <li style="--c:#ff4f9a">✨ 완성</li>
+          </ol>
+        </div>
+        <canvas id="heroCanvas" class="hero-canvas" width="560" height="560" aria-label="그리기 미리보기 애니메이션"></canvas>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="분류">
+        <button class="chip active" data-cat="all">전체 (100)</button>
+        <button class="chip" data-cat="people">🧑 사람 (24)</button>
+        <button class="chip" data-cat="sports">⚽ 운동 (28)</button>
+        <button class="chip" data-cat="fruit">🍓 과일 (28)</button>
+        <button class="chip" data-cat="nature">🌿 자연 (7)</button>
+        <button class="chip" data-cat="building">🏙️ 건물 · 장소 (7)</button>
+        <button class="chip" data-cat="thing">🧸 생활 물건 (6)</button>
+      </div>
+      <div id="objGrid" class="grid"></div>
+    </section>
+
+    <!-- ============ 단계별 영상 보기 ============ -->
+    <section id="view-learn" class="view">
+      <div class="page-head">
+        <a class="btn ghost" href="#/">← 목록</a>
+        <h2><span id="learnEmoji"></span> <span id="learnTitle"></span> 그리기</h2>
+        <div class="head-actions">
+          <button id="prevObj" class="btn round" aria-label="이전 그림">◀</button>
+          <button id="nextObj" class="btn round" aria-label="다음 그림">▶</button>
+        </div>
+      </div>
+      <div class="learn-layout">
+        <div class="card player-card">
+          <div class="player-wrap">
+            <canvas id="playerCanvas" width="800" height="800" aria-label="단계별 그리기 영상"></canvas>
+            <button id="bigPlay" class="big-play" aria-label="재생">▶</button>
+            <div id="recBadge" class="rec-badge" hidden>● 녹화 중</div>
+          </div>
+          <div class="timeline">
+            <div id="stageMarks" class="stage-marks"></div>
+            <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="재생 위치" />
+          </div>
+          <div class="controls">
+            <button id="playBtn" class="btn round primary" aria-label="재생/일시정지">▶</button>
+            <button id="restartBtn" class="btn round" aria-label="처음부터">⟲</button>
+            <span id="timeLabel" class="time">0:00 / 0:00</span>
+            <label class="sel">속도
+              <select id="speedSel">
+                <option value="0.5">0.5배</option>
+                <option value="0.75">0.75배</option>
+                <option value="1" selected>1배</option>
+                <option value="1.5">1.5배</option>
+                <option value="2">2배</option>
+              </select>
+            </label>
+            <label class="toggle"><input type="checkbox" id="loopChk" /> 반복</label>
+            <button id="recordBtn" class="btn">🎬 동영상 저장</button>
+          </div>
+        </div>
+        <aside class="learn-side">
+          <div class="card hint-card">
+            <b>💡 시작 꿀팁</b>
+            <p id="learnHint"></p>
+          </div>
+          <ol id="stageList" class="stage-list"></ol>
+          <a id="goDraw" class="btn primary big" href="#">✏️ 직접 따라 그리기</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 직접 그리기 ============ -->
+    <section id="view-draw" class="view">
+      <div class="page-head">
+        <a id="drawBack" class="btn ghost" href="#/">← 돌아가기</a>
+        <h2 id="drawTitle">자유 그리기</h2>
+        <div class="head-actions">
+          <button id="undoBtn" class="btn round" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">↶</button>
+          <button id="redoBtn" class="btn round" title="다시하기 (Ctrl+Y)" aria-label="다시하기">↷</button>
+        </div>
+      </div>
+
+      <div id="stepTabs" class="step-tabs"></div>
+
+      <div class="draw-layout">
+        <aside class="card toolbar" aria-label="도구">
+          <div class="tool-group" id="toolBtns">
+            <button class="tool" data-tool="pencil" title="연필"><span>✏️</span>연필</button>
+            <button class="tool" data-tool="pen" title="펜"><span>🖊️</span>펜</button>
+            <button class="tool" data-tool="brush" title="붓"><span>🖌️</span>붓</button>
+            <button class="tool" data-tool="crayon" title="크레파스"><span>🖍️</span>크레파스</button>
+            <button class="tool" data-tool="fill" title="페인트통"><span>🪣</span>채우기</button>
+            <button class="tool" data-tool="stamp" title="반짝이 도장"><span>✨</span>반짝이</button>
+            <button class="tool" data-tool="eraser" title="지우개"><span>🧽</span>지우개</button>
+          </div>
+          <label class="slider">굵기 <input type="range" id="sizeRange" min="1" max="30" value="6" /><span id="sizeDot" class="size-dot"></span></label>
+          <div class="palette-wrap">
+            <small id="objPalLabel">이 그림 색</small>
+            <div id="objPalette" class="palette"></div>
+            <small>기본 색</small>
+            <div id="basePalette" class="palette"></div>
+            <label class="custom-color">직접 고르기 <input type="color" id="colorPick" value="#2d2a32" /></label>
+          </div>
+        </aside>
+
+        <div class="board-wrap">
+          <div id="board" class="board">
+            <canvas id="guideCanvas" width="800" height="800"></canvas>
+            <canvas id="userCanvas" width="800" height="800"></canvas>
+            <canvas id="liveCanvas" width="800" height="800" aria-label="그림판"></canvas>
+            <canvas id="fxCanvas" width="800" height="800"></canvas>
+          </div>
+          <div id="replayBar" class="replay-bar" hidden><span></span></div>
+        </div>
+
+        <aside class="draw-side">
+          <div class="card step-card" id="stepCard">
+            <div class="mini-wrap"><canvas id="miniCanvas" width="400" height="400" aria-label="이번 단계 견본 영상"></canvas></div>
+            <h3 id="stepTitle"></h3>
+            <p id="stepTip"></p>
+            <div class="row">
+              <button id="prevStep" class="btn">← 이전</button>
+              <button id="nextStep" class="btn primary">다음 단계 →</button>
+            </div>
+          </div>
+          <div class="card guide-card" id="guideCard">
+            <label class="slider">가이드 진하기 <input type="range" id="guideRange" min="0" max="80" value="35" /></label>
+            <label class="toggle"><input type="checkbox" id="assistChk" checked /> 🪣 가이드 선 안쪽만 채우기</label>
+          </div>
+          <div class="card action-card">
+            <button id="magicBtn" class="btn magic">🪄 생동감 마법</button>
+            <button id="replayBtn" class="btn">⏱️ 타임랩스 보기</button>
+            <button id="saveGalleryBtn" class="btn">📒 작품첩에 담기</button>
+            <button id="downloadBtn" class="btn">💾 그림 저장 (PNG)</button>
+            <button id="clearBtn" class="btn danger">🗑️ 모두 지우기</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 내 작품첩 ============ -->
+    <section id="view-gallery" class="view">
+      <div class="page-head">
+        <a class="btn ghost" href="#/">← 목록</a>
+        <h2>📒 내 작품첩</h2>
+        <div class="head-actions"></div>
+      </div>
+      <div id="galleryGrid" class="grid gallery"></div>
+      <p id="galleryEmpty" class="empty">아직 담긴 작품이 없어요. 그림을 그리고 <b>📒 작품첩에 담기</b>를 눌러 보세요!</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/shapes.js"></script>
+  <script src="js/moreShapes.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
