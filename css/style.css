@@ -49,6 +49,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav a { font-family: var(--head); padding: 8px 14px; border-radius: 999px; color: var(--muted); transition: 0.2s; }
 .nav a:hover { background: #fff; color: var(--ink); }
 .nav a.active { background: var(--ink); color: #fff; }
+.nav a.hub-home-link {
+  background: #e6f2ef;
+  color: #1e5f54;
+  border: 1.5px solid #9ccfc4;
+}
+.nav a.hub-home-link:hover {
+  background: #1e5f54;
+  border-color: #1e5f54;
+  color: #fff;
+}
 .blog-cta {
   display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 9px 16px; border-radius: 999px;
