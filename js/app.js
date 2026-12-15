@@ -347,6 +347,7 @@
 
   /* ============================== 라우터 ============================== */
   function showView(name) {
+    document.body.dataset.view = name;
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + name));
     $$('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === name || (name === 'draw' && a.dataset.nav === 'free' && !drawObj)));
     if (name !== 'learn') { player.pause(); player.stop(); }
@@ -357,7 +358,7 @@
   function route() {
     const [v, id] = location.hash.replace(/^#\/?/, '').split('/');
     if (v === 'learn' && byId(id)) { showView('learn'); showLearn(byId(id)); }
-    else if (v === 'draw') { const o = id === 'free' ? null : byId(id) || null; showView('draw'); showDraw(o); }
+    else if (v === 'draw') { const o = id === 'free' ? null : byId(id) || null; showView('draw'); showDraw(o); $$('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === 'free' && !drawObj)); }
     else if (v === 'gallery') { showView('gallery'); showGallery(); }
     else {
       showView('home');
